@@ -34,19 +34,36 @@ Don't set this too low as clutchless upshifting works better at higher RPM and e
 Max RPM is only used for linear interpolation. Set this slightly above your engine RPM limit (e.g. RPM limit 12000 -> set to 12500)
 
 ### Cut Time (Low RPM & High RPM)
-todo
+Cut Time defines the delay in ms after triggering the shift when the engine power will start to get restored.
+
+At lower RPM the shift usually takes longer as there is less load on the gearbox.
+At high RPM the gearbox load is high so the next gear usually slips right in.
+
+Good starting values could be 70ms for low RPM and 60ms for high RPM.
+This depends a lot on the engine and gearbox though.
+A 4-cyl 600cc sports bike could go as low as 50ms for low RPM and 40ms for high RPM sometimes.
+Bikes with only one or two cylinders could take more than 100ms.
+
+If the shift feels really hard and kicks the front of the bike up slightly the you need to increase the time.
+If the shift is complete, the bike drops down and only then the power sets back in you can decrease the cut time.
 
 ### Dead Time
-todo
+Set this to the highest value possible that doesn't affect you when shifting up multiple gears really quick.
+
+300ms is a good default value.
 
 ### Cut Sensitivity & Hysteresis
 todo
 
 ### Full Ignition Cut
-todo
+In the regular mode (Full cut disabled) the ignition timing will be kept retarded for the configured cut time and then slowly ramp back to normal.
+
+In Full Cut mode the ignition is completely cut. After the configured cut time it will start at the configured retard angle and slowly ramp back. So the first ignition happens really retarded (causes a pop sometimes).
 
 ### Wasted Spark
-todo
+Enable this if your bike uses one ignition coil for two cylinders. This only affects the internal RPM calculation.
+
+(On a wasted spark setup each coil fires every full crankshaft rotation. On a regular setup each coil only fires every second rotation.)
 
 ## 2-step RPM Limiter
 ### Limiter Always Active
